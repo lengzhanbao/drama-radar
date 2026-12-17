@@ -3,7 +3,7 @@
 每天自动采集红果短剧官网公开的 4 个热播榜（综合 / 真人 / AI / 漫剧，各前 100 名），以及每部在榜剧的详情，
 算出**热门剧、飙升剧、潜力新剧、题材冷热**，发布成 GitHub Pages 上的分析看板，并导出 CSV 方便自己再分析。
 
-看板地址：**https://sentdz.github.io/drama-radar/**
+看板地址：**https://lengzhanbao.github.io/drama-radar/**
 
 参考了 [hongguo-radar](https://github.com/2252399314-cyber/hongguo-radar) 的思路，代码重新写过。2026-10-13 至 10-16 的历史数据迁移自 hongguo-radar（转换脚本见 [`scripts/import_hongguo_radar.py`](scripts/import_hongguo_radar.py)，快照里带 `imported_from` 标记），10-17 起为本项目自己采集。主要改进：
 
@@ -81,3 +81,10 @@ docs/          数据格式说明、扩展指南
 - 相邻请求至少间隔 1 秒，一天只在官方刷新后完整采集一次（约 20 个榜单页 + 几百个详情页）。
 - 不下载视频，不保存评论内容和评论者信息。
 - 数据仅用于研究和内部分析，转载或商用前请自行确认平台条款。
+
+
+## 本仓库的运行与保存
+
+GitHub Actions 定时采集并部署看板，原始快照和简报提交到仓库。分析默认读取最近 400 天，较早的原始文件仍保留在仓库中。
+
+2026-12-15 快照来自 [skydeadpeng/drama-radar](https://github.com/skydeadpeng/drama-radar/blob/main/data/snapshots/hongguo/2026-12-15.json)。该快照包含四个完整榜单，原始记录中有 78 条详情解析错误。
